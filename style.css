@@ -1,0 +1,457 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    overflow: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating Hearts Animation */
+.hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.hearts::before,
+.hearts::after {
+    content: '💖';
+    position: absolute;
+    font-size: 30px;
+    animation: floatHeart 15s infinite;
+    opacity: 0.7;
+}
+
+.hearts::before {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.hearts::after {
+    left: 80%;
+    animation-delay: 3s;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Sparkles Animation */
+.sparkles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.sparkles::before,
+.sparkles::after {
+    content: '✨';
+    position: absolute;
+    font-size: 20px;
+    animation: sparkle 8s infinite;
+    opacity: 0.8;
+}
+
+.sparkles::before {
+    top: 20%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.sparkles::after {
+    top: 60%;
+    left: 70%;
+    animation-delay: 4s;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.5) rotate(180deg);
+        opacity: 0.8;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 1s ease-in;
+    max-width: 600px;
+    width: 90%;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.proposal-content {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.title {
+    font-size: 3em;
+    color: #d63384;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: titleGlow 2s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% {
+        text-shadow: 2px 2px 4px rgba(214, 51, 132, 0.3);
+    }
+    50% {
+        text-shadow: 2px 2px 20px rgba(214, 51, 132, 0.8), 0 0 30px rgba(214, 51, 132, 0.5);
+    }
+}
+
+.subtitle {
+    font-size: 1.5em;
+    color: #666;
+    margin-bottom: 40px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.buttons-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    position: relative;
+}
+
+.btn {
+    padding: 20px 50px;
+    font-size: 1.5em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    min-width: 150px;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    animation: yesButtonPulse 2s ease-in-out infinite;
+}
+
+@keyframes yesButtonPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+    }
+}
+
+.btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 50px rgba(102, 126, 234, 0.7);
+}
+
+.btn-yes:active {
+    transform: scale(0.95);
+}
+
+.btn-yes .heart {
+    display: inline-block;
+    animation: heartBeat 1s ease-in-out infinite;
+    margin-left: 10px;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.3);
+    }
+    50% {
+        transform: scale(1);
+    }
+    75% {
+        transform: scale(1.2);
+    }
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    transition: all 0.1s ease;
+}
+
+.btn-no:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(245, 87, 108, 0.6);
+}
+
+.btn-no:active {
+    transform: scale(0.95);
+}
+
+.btn span {
+    position: relative;
+    z-index: 1;
+}
+
+/* Success Page Styles - more subtle and elegant */
+.success-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    animation: successFadeIn 0.9s ease-out forwards;
+}
+
+@keyframes successFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success-title {
+    font-size: 2.4em;
+    color: #2b2b2b;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    text-transform: none;
+    animation: titleReveal 1s ease-out forwards;
+}
+
+@keyframes titleReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.celebration {
+    width: 160px;
+    height: 160px;
+    margin: 20px auto 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(214, 51, 132, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 0 40px rgba(214, 51, 132, 0.35);
+    background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+    overflow: visible;
+    animation: subtlePulse 3s ease-in-out infinite;
+}
+
+.celebration::before {
+    content: '❤';
+    font-size: 3.2rem;
+    color: #d63384;
+    filter: drop-shadow(0 0 15px rgba(214, 51, 132, 0.6));
+    transform-origin: center;
+    animation: slowHeartGlow 4s ease-in-out infinite;
+}
+
+.celebration::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid rgba(214, 51, 132, 0.25);
+    box-shadow: 0 0 25px rgba(214, 51, 132, 0.2);
+    opacity: 0.6;
+}
+
+@keyframes subtlePulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 35px rgba(214, 51, 132, 0.25);
+    }
+    50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 55px rgba(214, 51, 132, 0.5);
+    }
+}
+
+@keyframes slowHeartGlow {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+.success-message {
+    font-size: 1.3em;
+    color: #444;
+    margin-top: 12px;
+    max-width: 420px;
+    line-height: 1.5;
+    animation: textFadeIn 1.3s ease-out forwards;
+}
+
+@keyframes textFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hide old decorative falling hearts on success */
+.hearts-falling {
+    display: none;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2em;
+    }
+    
+    .subtitle {
+        font-size: 1.2em;
+    }
+    
+    .btn {
+        font-size: 1.2em;
+        padding: 15px 40px;
+        min-width: 120px;
+    }
+    
+    .buttons-container {
+        gap: 20px;
+    }
+    
+    .success-title {
+        font-size: 2em;
+    }
+}
